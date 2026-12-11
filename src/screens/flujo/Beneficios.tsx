@@ -46,39 +46,41 @@ export function Beneficios({ onMasAdelante, onQuiero }: Props) {
   return (
     <HojaInferior
       etiqueta="Beneficios de ser Directora"
-      className="hoja--flujo"
+      className="hoja--flujo hoja--pregunta-fija"
       onCerrar={onMasAdelante}
-      cabecera={
-        <>
-          <div className="video">
-            <img className="video__portada" src={foto} alt="Directora Yanbal saludando" />
-            {reproduciendo ? (
-              <iframe
-                className="video__reproductor"
-                src={`https://www.youtube-nocookie.com/embed/${CONFIG.video.youtubeId}?autoplay=1&playsinline=1&rel=0`}
-                title="Video: así gana una Directora"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
-              />
-            ) : (
-              <button className="video__play" onClick={reproducir} aria-label="Reproducir video">
-                <fry-icon name="play-filled" />
-              </button>
-            )}
-          </div>
-        </>
-      }
       pie={
         <>
+          <div className="flujo__pregunta-fija">
+            <h3>¿Te gustaría ser Directora?</h3>
+            <p className="flujo__apoyo">Decirlo no te compromete a nada. Puedes ir a tu ritmo.</p>
+          </div>
           <fry-button hierarchy="secondary" full-width text="Más adelante" onfryClick={onMasAdelante} />
           <fry-button hierarchy="primary" full-width text="Sí, quiero" onfryClick={onQuiero} />
         </>
       }
     >
-      <div className="flujo__cabecera">
-        <h2 className="flujo__titulo">
-          Así una Directora gana desde <span className="acento">{dinero(CONFIG.gananciaDirectora)} por campaña*</span>
-        </h2>
+      <div className="video">
+        <img className="video__portada" src={foto} alt="Directora Yanbal saludando" />
+        {reproduciendo ? (
+          <iframe
+            className="video__reproductor"
+            src={`https://www.youtube-nocookie.com/embed/${CONFIG.video.youtubeId}?autoplay=1&playsinline=1&rel=0`}
+            title="Video: así gana una Directora"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowFullScreen
+          />
+        ) : (
+          <button className="video__play" onClick={reproducir} aria-label="Reproducir video">
+            <fry-icon name="play-filled" />
+          </button>
+        )}
+      </div>
+
+      {/* El título queda pegado arriba al desplazar; el video y el detalle se van. */}
+      <h2 className="flujo__titulo flujo__titulo--fijo">
+        Así una Directora gana desde <span className="acento">{dinero(CONFIG.gananciaDirectora)} por campaña*</span>
+      </h2>
+      <div className="flujo__cabecera flujo__cabecera--sin-titulo">
         <p className="flujo__apoyo">
           Hoy ganas {dinero(perfil.gananciaActual ?? 0)}{nivel ? ` como ${nivel.nombre}` : ''}. Como Directora, así
           se compondría tu ganancia:
@@ -113,8 +115,6 @@ export function Beneficios({ onMasAdelante, onQuiero }: Props) {
       )}
 
       <div className="flujo__pregunta">
-        <h3>¿Te gustaría ser Directora?</h3>
-        <p className="flujo__apoyo">Decirlo no te compromete a nada. Puedes ir a tu ritmo.</p>
         <NotaLegal tipo="ganancia" className="flujo__legal" />
       </div>
     </HojaInferior>

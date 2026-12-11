@@ -39,6 +39,33 @@
   margin-top: 16px;
 }
 
+/* Beneficios: la pregunta queda fija sobre los botones para que siempre se vea.
+   El video se desplaza y el título queda pegado arriba. */
+.hoja--pregunta-fija .hoja__pie {
+  flex-wrap: wrap;
+  row-gap: 12px;
+  border-top: 1px solid var(--c-borde);
+}
+.flujo__pregunta-fija {
+  flex: 1 1 100%;
+}
+.flujo__pregunta-fija h3 {
+  margin-bottom: 4px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.flujo__titulo--fijo {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 16px 24px 12px;
+  background: var(--c-fondo);
+}
+.flujo__cabecera--sin-titulo {
+  padding-top: 0;
+}
+
 /* Video del Modal 1: la foto queda de portada (y de respaldo si el video falla) */
 .video {
   position: relative;
