@@ -698,25 +698,47 @@
 .plan__acompanamiento {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   margin: 24px 24px 0;
-  padding: 12px;
-  border-radius: 8px;
-  background: var(--c-fondo-suave);
+  padding-top: 20px;
+  border-top: 1px solid var(--c-borde);
+}
+.plan__avatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c-banner-crema);
+  color: #a83c18;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+.plan__acompanamiento-texto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   font-size: 14px;
   line-height: 20px;
   color: var(--c-texto-suave);
 }
-.plan__acompanamiento fry-icon {
-  flex: none;
+.plan__acompanamiento-texto small {
+  font-size: 12px;
+  line-height: 16px;
+}
+.plan__acompanamiento-texto b {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--c-texto);
 }
 
-/* Confirmación: "cómo" (mismo banner que .destacado) y microcopy */
+/* Confirmación: "cómo" (sin caja, separado por una línea) y microcopy */
 .confirmacion__como {
   margin: 20px 24px 0;
-  padding: 16px;
-  border-radius: 8px;
-  background: var(--c-banner-crema);
+  padding-top: 20px;
+  border-top: 1px solid var(--c-borde);
 }
 .confirmacion__como b {
   display: block;

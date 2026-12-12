@@ -389,7 +389,7 @@ export const CONFIG = {
       icono: 'bolsa',
       titulo: 'Tu Grupo Personal',
       monto: 1625,
-      detalle: 'Hoy ganas 4% y 2%. Como Directora, el 10% de la venta de tu grupo, con al menos {activas} activas.',
+      detalle: 'Hoy ganas 4% y 2%. Como Directora, 10% de tu grupo con {activas}+ activas.',
       /** Para quienes aún no ganan por grupo (CNS y CEM). */
       detalleSinGrupo: 'El 10% de la venta de tu grupo, con al menos {activas} activas.',
     },
@@ -402,7 +402,7 @@ export const CONFIG = {
     {
       icono: 'avion',
       titulo: 'Viaje del año: Cumbre Mundial, París 2026',
-      detalle: 'Van las Directoras que crecen durante el año. El video de arriba es de la última Cumbre.',
+      detalle: 'Viajan las Directoras que crecen en el año. El video es de la última Cumbre.',
     },
   ] as {
     icono: 'monedero' | 'bolsa' | 'moneda' | 'avion'
@@ -431,7 +431,7 @@ export const CONFIG = {
       pregunta: '¿Qué harías con esa ganancia?',
     },
     plan: {
-      acompanamiento: 'verá este plan para acompañarte campaña a campaña.',
+      acompanamiento: 'Verá tu plan para ayudarte campaña a campaña.',
       microcopy: 'No te compromete a nada: el plan se ajusta a tu ritmo.',
       avisoIntencion: 'Tu plan quedó registrado. Tu Directora te acompañará.',
     },
@@ -493,12 +493,12 @@ export const CONFIG = {
       ],
       gananciaReferencial: 1300,
       corto: 'CEM SR',
-      resumenPlan: 'En una campaña: Nivel 1, 2 primeros pedidos, 5 activas y {6000} de venta de grupo.',
+      resumenPlan: 'Nivel 1, 2 primeros pedidos, 5 activas y {6000} de venta de grupo.',
     },
     {
       id: 'aspirante',
       nombre: 'Aspirante',
-      descripcion: 'Entras al programa Fórmate como Directora, con acompañamiento de tu Directora.',
+      descripcion: 'Entras al programa Fórmate como Directora, con tu Directora al lado.',
       requisitos: [
         'Venta de Grupo Personal al 60% de la meta',
         'Mantener calificación de Consultora Emprendedora Senior',
@@ -507,7 +507,7 @@ export const CONFIG = {
       ],
       gananciaReferencial: 1900,
       corto: 'ASP',
-      resumenPlan: '60% de la meta de venta de grupo, calificación al día, morosidad bajo 5% y entrevista.',
+      resumenPlan: '60% de la meta de grupo, morosidad bajo 5% y entrevista.',
     },
     {
       id: 'directora',
@@ -524,7 +524,7 @@ export const CONFIG = {
       gananciaReferencial: 2300,
       gananciaDesde: true,
       corto: 'DIR',
-      resumenPlan: '20 activas, meta de venta completa y 8 cursos → ganas desde {2300} por campaña.',
+      resumenPlan: '20 activas, meta de grupo completa y 8 cursos. Ganas desde {2300}.',
     },
   ] satisfies Nivel[] as Nivel[],
 

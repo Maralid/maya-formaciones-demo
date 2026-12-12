@@ -81,6 +81,7 @@ type Accion =
   | { tipo: 'flujo'; flujo: Flujo }
   | { tipo: 'guardarSueno'; sueno: Sueno }
   | { tipo: 'aceptarPlan' }
+  | { tipo: 'quitarIntencion' }
   | { tipo: 'guardarPlan'; plan: PlanGuardado }
   | { tipo: 'enviarMensaje'; chat: string; mensaje: MensajeEnviado }
   | { tipo: 'popupBono'; abierto: boolean }
@@ -110,6 +111,8 @@ function reductor(estado: Estado, accion: Accion): Estado {
       return editarPerfil(estado, (p) => ({ ...p, sueno: accion.sueno }))
     case 'aceptarPlan':
       return editarPerfil(estado, (p) => ({ ...p, planAceptado: true }))
+    case 'quitarIntencion':
+      return editarPerfil(estado, (p) => ({ ...p, planAceptado: false }))
     case 'guardarPlan':
       return editarPerfil(estado, (p) => ({ ...p, plan: accion.plan }))
     case 'enviarMensaje':
@@ -187,6 +190,8 @@ interface Demo {
   guardarSueno(sueno: Sueno): void
   /** Registra la intención del flujo de 2 pantallas ("Quiero recorrerlo"). */
   aceptarPlan(): void
+  /** Deshace la intención de ser Directora: puede volver a decidir cuando quiera. */
+  quitarIntencion(): void
   /** Recuerda el plan del simulador (guardado o compartido) para abrirlo directo la próxima vez. */
   guardarPlan(plan: PlanGuardado): void
   enviarMensaje(chat: string, mensaje: MensajeEnviado): void
@@ -231,6 +236,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const cerrarFlujo = useCallback(() => despachar({ tipo: 'flujo', flujo: null }), [])
   const guardarSueno = useCallback((sueno: Sueno) => despachar({ tipo: 'guardarSueno', sueno }), [])
   const aceptarPlan = useCallback(() => despachar({ tipo: 'aceptarPlan' }), [])
+  const quitarIntencion = useCallback(() => despachar({ tipo: 'quitarIntencion' }), [])
   const guardarPlan = useCallback((plan: PlanGuardado) => despachar({ tipo: 'guardarPlan', plan }), [])
   const enviarMensaje = useCallback(
     (chat: string, mensaje: MensajeEnviado) => despachar({ tipo: 'enviarMensaje', chat, mensaje }),
@@ -272,6 +278,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       cerrarFlujo,
       guardarSueno,
       aceptarPlan,
+      quitarIntencion,
       guardarPlan,
       enviarMensaje,
       abrirPopupBono,
@@ -285,7 +292,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       registrarHoja,
       avisar,
     }),
-    [estado, iniciar, reiniciar, cambiarPerfil, abrirFlujo, cerrarFlujo, guardarSueno, aceptarPlan, guardarPlan, enviarMensaje, abrirPopupBono, cerrarPopupBono, elegirFiltroFormaciones, elegirFiltroEmprendedoras, dejarBorrador, sonidoActivo, activarSonido, sonar, registrarHoja, avisar],
+    [estado, iniciar, reiniciar, cambiarPerfil, abrirFlujo, cerrarFlujo, guardarSueno, aceptarPlan, quitarIntencion, guardarPlan, enviarMensaje, abrirPopupBono, cerrarPopupBono, elegirFiltroFormaciones, elegirFiltroEmprendedoras, dejarBorrador, sonidoActivo, activarSonido, sonar, registrarHoja, avisar],
   )
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>

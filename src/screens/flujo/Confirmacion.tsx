@@ -53,7 +53,7 @@ export function Confirmacion({ onSalir, onSimular }: Props) {
 
       <div className="confirmacion__como">
         <b>¿Y cómo se llega?</b>
-        <p>Arma tu plan y ve qué venta de grupo y cuántas activas necesitas, campaña a campaña, para tu meta.</p>
+        <p>Arma tu plan y ve qué necesitas campaña a campaña para llegar a tu meta.</p>
       </div>
 
       <p className="confirmacion__micro">Proyectar no te compromete a nada. Puedes ajustarlo cuando quieras.</p>

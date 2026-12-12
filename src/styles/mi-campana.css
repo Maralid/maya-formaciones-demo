@@ -351,6 +351,16 @@
   background: var(--c-verde);
   color: #fff;
 }
+/* "Cambiar": vuelve a la pregunta sin perder el sueño */
+.mi-sueno__cambiar {
+  flex: none;
+  padding: 12px 8px;
+  color: var(--c-naranja);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-decoration: underline;
+}
 /* El plan que guardó en el simulador */
 .mi-plan {
   display: flex;

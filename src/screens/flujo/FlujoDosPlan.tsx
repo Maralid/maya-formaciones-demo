@@ -67,9 +67,13 @@ export function FlujoDosPlan({ onGuardar, onQuiero }: Props) {
       </ol>
 
       <div className="plan__acompanamiento">
-        <fry-icon name="info-outline" />
-        <span>
-          Tu Directora <b>{directoraMadre}</b> {plan.acompanamiento}
+        <span className="plan__avatar" aria-hidden="true">
+          {directoraMadre.trim().charAt(0).toUpperCase()}
+        </span>
+        <span className="plan__acompanamiento-texto">
+          <small>Tu Directora</small>
+          <b>{directoraMadre}</b>
+          <span>{plan.acompanamiento}</span>
         </span>
       </div>
 

@@ -14,7 +14,7 @@ import alerta from '../assets/figma/mi-negocio/alert.png'
 import trofeo from '../assets/figma/mi-carrera-sin/award.png'
 
 export function MiCampana() {
-  const { sigla, perfil, mio, abrirFlujo, abrirPopupBono, avisar, aceptarPlan, sonar } = useDemo()
+  const { sigla, perfil, mio, abrirFlujo, abrirPopupBono, avisar, aceptarPlan, quitarIntencion, sonar } = useDemo()
   const { actual } = CONFIG.campana
   const campanas = [actual, actual - 1, actual - 2]
   const fueraDeAlcance = () => avisar('Fuera del alcance de esta demo')
@@ -33,6 +33,11 @@ export function MiCampana() {
     aceptarPlan()
     sonar('logro')
     avisar(CONFIG.flujoDos.plan.avisoIntencion)
+  }
+  const cambiarIntencion = () => {
+    quitarIntencion()
+    sonar('toque')
+    avisar('Listo. Puedes volver a decidir cuando quieras.')
   }
   // Banner del bono: Directoras Junior y Senior. Siempre abre Formaciones con el popup.
   const conBannerBono = perfil.grupo === 'directora'
@@ -64,6 +69,28 @@ export function MiCampana() {
         ))}
       </div>
 
+      {/* Sin sueño capturado: el bloque no desaparece, invita a completarlo. */}
+      {perfil.grupo === 'emprendedora' && !sueno && (
+        <section className="tarjeta mi-sueno" aria-label="Tu sueño">
+          <div className="sueno-card mi-sueno__sueno">
+            <img className="sueno-card__trofeo" src={trofeo} alt="" />
+            <div className="sueno-card__texto">
+              <span className="sueno-card__etiqueta">Tu sueño</span>
+              <b>Aún no lo has contado</b>
+            </div>
+            <button
+              className="mi-sueno__quiero"
+              onClick={() => {
+                sonar('abrir')
+                abrirFlujo('sueno')
+              }}
+            >
+              Cuéntalo
+            </button>
+          </div>
+        </section>
+      )}
+
       {sueno && (
         <section className="tarjeta mi-sueno" aria-label="Tu sueño y tu intención">
           <div className="sueno-card mi-sueno__sueno">
@@ -94,6 +121,9 @@ export function MiCampana() {
                 <span className="mi-sueno__rotulo">Tu intención</span>
                 <b>Quiero ser Directora</b>
               </div>
+              <button className="mi-sueno__cambiar" onClick={cambiarIntencion}>
+                Cambiar
+              </button>
             </div>
           ) : (
             <div className="mi-sueno__intencion">
