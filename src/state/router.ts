@@ -8,7 +8,7 @@ export const RUTAS = {
   miCampana: '/mi-campana',
   misGrupos: '/mis-grupos',
   programas: '/programas',
-  /** Oculta por ahora: no está en RUTAS_POR_GRUPO, así que #/mi-carrera vuelve a Inicio. */
+  /** Activa solo para Emprendedoras (en esta copia). Se entra por #/mi-carrera: no está en el menú. */
   miCarrera: '/mi-carrera',
   simulador: '/proyeccion',
   formaciones: '/formaciones',
@@ -25,7 +25,7 @@ export const RUTAS = {
 } as const
 
 const RUTAS_POR_GRUPO: Record<Grupo, string[]> = {
-  emprendedora: [RUTAS.inicio, RUTAS.miCampana, RUTAS.misGrupos, RUTAS.programas, RUTAS.simulador, RUTAS.chatDirectora, RUTAS.chatPrograma],
+  emprendedora: [RUTAS.inicio, RUTAS.miCampana, RUTAS.miCarrera, RUTAS.misGrupos, RUTAS.programas, RUTAS.simulador, RUTAS.chatDirectora, RUTAS.chatPrograma],
   directora: [RUTAS.inicio, RUTAS.miCampana, RUTAS.misGrupos, RUTAS.programas, RUTAS.formaciones, RUTAS.chatCandidata, RUTAS.chatPrograma, RUTAS.simuladorFormacion],
   lider: [RUTAS.inicio, RUTAS.emprendedoras, RUTAS.chatDirectoraHija],
 }
