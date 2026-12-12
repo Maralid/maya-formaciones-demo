@@ -24,7 +24,7 @@ export function Confirmacion({ onSalir, onSimular }: Props) {
   return (
     <HojaInferior
       etiqueta="Tu sueño ya tiene un camino"
-      className="hoja--flujo"
+      className="hoja--flujo hoja--pregunta-fija"
       onCerrar={onSalir}
       pie={
         <>
@@ -45,19 +45,38 @@ export function Confirmacion({ onSalir, onSimular }: Props) {
         <h2 className="flujo__titulo">
           {sesion?.nombre ? `${sesion.nombre}, tu` : '¡Tu'} sueño ya tiene un camino{sesion?.nombre ? '' : '!'}
         </h2>
-        <p className="flujo__apoyo">
-          Hoy ganas <b>{dinero(perfil.gananciaActual ?? 0)}</b> por campaña. Como Directora ganarías desde{' '}
-          <b>{dinero(CONFIG.gananciaDirectora)}*</b>.
-        </p>
+        <div className="comparativo" role="group" aria-label="Tu ganancia por campaña">
+          <div className="comparativo__col">
+            <span className="comparativo__rotulo">Hoy ganas</span>
+            <b className="comparativo__monto">{dinero(perfil.gananciaActual ?? 0)}</b>
+          </div>
+          <fry-icon name="arrow-right-outline" class="comparativo__flecha" />
+          <div className="comparativo__col comparativo__col--meta">
+            <span className="comparativo__rotulo">Como Directora, desde</span>
+            <b className="comparativo__monto">{dinero(CONFIG.gananciaDirectora)}*</b>
+          </div>
+        </div>
+        <p className="comparativo__unidad">por campaña</p>
+        <NotaLegal tipo="ganancia" className="confirmacion__legal" />
       </div>
 
-      <div className="confirmacion__como">
-        <b>¿Y cómo se llega?</b>
-        <p>Arma tu plan y ve qué necesitas campaña a campaña para llegar a tu meta.</p>
-      </div>
-
-      <p className="confirmacion__micro">Proyectar no te compromete a nada. Puedes ajustarlo cuando quieras.</p>
-      <NotaLegal tipo="ganancia" className="confirmacion__legal" />
+      <section className="confirmacion__como">
+        <h3>¿Y cómo se llega?</h3>
+        <ul className="pasos-lista">
+          <li>
+            <span className="pasos-lista__icono"><fry-icon name="calendar-outline" /></span>
+            Ve qué necesitas campaña a campaña
+          </li>
+          <li>
+            <span className="pasos-lista__icono"><fry-icon name="edit-01-outline" /></span>
+            Ajústalo cuando quieras
+          </li>
+          <li>
+            <span className="pasos-lista__icono"><fry-icon name="check-circle-filled" /></span>
+            Proyectar no te compromete a nada
+          </li>
+        </ul>
+      </section>
     </HojaInferior>
   )
 }
