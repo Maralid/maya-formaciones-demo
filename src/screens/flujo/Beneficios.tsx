@@ -4,7 +4,7 @@ import { NotaLegal } from '../../components/NotaLegal'
 import { CONFIG } from '../../config/demo.config'
 import { conMontos, dinero } from '../../domain/format'
 import { useDemo } from '../../state/store'
-import { CaminoHorizontal } from '../carrera/CaminoHorizontal'
+import { EscaleraCarrera } from '../carrera/EscaleraCarrera'
 import foto from '../../assets/figma/modal-1/photo-directora.jpg'
 import bolsa from '../../assets/figma/modal-1/moneybag.png'
 import avion from '../../assets/figma/modal-1/airplane.png'
@@ -33,6 +33,10 @@ export function Beneficios({ onMasAdelante, onQuiero }: Props) {
   const activas = String(CONFIG.activasDirectora)
   // El video arranca solo al abrir el modal y se desmonta (se detiene) al cerrar o avanzar.
   // Sin conexión queda la foto con el botón de reproducir.
+  const detalleDe = (b: (typeof CONFIG.beneficiosDirectora)[number]) =>
+    (conGrupo || !b.detalleSinGrupo ? b.detalle : b.detalleSinGrupo).replace('{activas}', activas)
+  const conMonto = CONFIG.beneficiosDirectora.filter((b) => b.monto !== undefined)
+  const sinMonto = CONFIG.beneficiosDirectora.filter((b) => b.monto === undefined)
   const [reproduciendo, setReproduciendo] = useState(() => navigator.onLine)
 
   const reproducir = () => {
@@ -87,29 +91,38 @@ export function Beneficios({ onMasAdelante, onQuiero }: Props) {
         </p>
       </div>
 
-      <ul className="pasos pasos--borde">
-        {CONFIG.beneficiosDirectora.map((b) => (
-          <li className="paso" key={b.titulo}>
-            <span className={`paso__icono ${ICONOS[b.icono].clase}`}>
+      {/* Recibo: los tres montos se suman en la ganancia de Directora. El viaje va aparte, sin monto. */}
+      <div className="beneficios">
+        <ul className="recibo">
+          {conMonto.map((b) => (
+            <li className="recibo__fila" key={b.titulo}>
+              <span className={`paso__icono recibo__icono ${ICONOS[b.icono].clase}`}>
+                <img src={ICONOS[b.icono].imagen} alt="" />
+              </span>
+              <b className="recibo__titulo">{b.titulo}</b>
+              <span className="recibo__monto">{dinero(b.monto ?? 0)}</span>
+              <span className="recibo__detalle">{detalleDe(b)}</span>
+            </li>
+          ))}
+        </ul>
+        {sinMonto.map((b) => (
+          <div className="ademas-card" key={b.titulo}>
+            <span className={`paso__icono ademas-card__icono ${ICONOS[b.icono].clase}`}>
               <img src={ICONOS[b.icono].imagen} alt="" />
             </span>
-            <span>
-              <b className="paso__titulo paso__titulo--con-monto">
-                <span>{b.titulo}</span>
-                {b.monto !== undefined && <span>{dinero(b.monto)}</span>}
-              </b>
-              <span className="paso__detalle">
-                {(conGrupo || !b.detalleSinGrupo ? b.detalle : b.detalleSinGrupo).replace('{activas}', activas)}
-              </span>
+            <span className="ademas-card__texto">
+              <span className="ademas-card__etiqueta">Además</span>
+              <b>{b.titulo}</b>
+              <span className="paso__detalle">{detalleDe(b)}</span>
             </span>
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
 
       {perfil.avance && (
         <div className="avance">
           <b>Tu avance hacia Directora</b>
-          <CaminoHorizontal />
+          <EscaleraCarrera />
           <p>{conMontos(perfil.avance.texto)}</p>
         </div>
       )}
