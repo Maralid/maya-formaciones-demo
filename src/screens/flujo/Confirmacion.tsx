@@ -27,7 +27,7 @@ export function Confirmacion({ onSalir, onSimular }: Props) {
       onCerrar={onSalir}
       pie={
         <>
-          <p className="flujo__aviso-pie">
+          <p className="flujo__pregunta-fija flujo__aviso-pie">
             <fry-icon name="check-circle-outline" /> Proyectar no te compromete a nada
           </p>
           <fry-button hierarchy="secondary" full-width text="Más adelante" onfryClick={onSalir} />
