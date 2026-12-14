@@ -738,6 +738,7 @@
 .confirmacion__como {
   margin: 24px 24px 0;
   padding-top: 24px;
+  padding-bottom: 24px;
   border-top: 1px solid var(--c-borde);
 }
 .confirmacion__como h3 {
@@ -824,6 +825,9 @@
   padding-top: 0;
   border-top: 0;
 }
+.avance--sueno b {
+  color: var(--c-texto-suave);
+}
 .avance--sueno .escalera {
   margin-bottom: 56px;
 }
@@ -848,11 +852,7 @@
   font-weight: 600;
   color: #1c1f28;
 }
-/* Directora queda al borde derecho: el texto se alinea a la derecha para no salirse */
-.escalera__nota--meta {
-  right: 0;
-  align-items: flex-end;
-}
+/* Directora: mismo centrado que tu nivel, en gris porque es una proyección */
 .escalera__nota--meta small {
   color: #575b66;
 }
