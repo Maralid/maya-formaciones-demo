@@ -1,4 +1,5 @@
 import { HojaInferior } from '../../components/HojaInferior'
+import { NotaLegal } from '../../components/NotaLegal'
 import { conMontos } from '../../domain/format'
 import { EscaleraCarrera } from '../carrera/EscaleraCarrera'
 import { useDemo } from '../../state/store'
@@ -52,8 +53,9 @@ export function Confirmacion({ onSalir, onSimular }: Props) {
       {perfil.avance && (
         <div className="avance avance--sueno">
           <b>Tu avance hacia Directora</b>
-          <EscaleraCarrera />
+          <EscaleraCarrera conGanancia />
           <p>{conMontos(perfil.avance.texto)}</p>
+          <NotaLegal tipo="ganancia" className="confirmacion__legal" />
         </div>
       )}
 

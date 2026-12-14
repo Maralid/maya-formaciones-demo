@@ -3,7 +3,7 @@ import { HojaInferior } from '../../components/HojaInferior'
 import { CONFIG } from '../../config/demo.config'
 import { dinero } from '../../domain/format'
 import { useDemo } from '../../state/store'
-import directoraCrecimiento from '../../assets/figma/sueno/directora-crecimiento.png'
+import directoraAcompana from '../../assets/figma/sueno/directora-acompana.png'
 
 interface Props {
   /** true = se abrió desde el lápiz de la card del sueño. */
@@ -96,8 +96,8 @@ export function SuenoForm({ editando, onCerrar, onAtras, onGuardado }: Props) {
       </div>
 
       <div className="confirmacion__aviso">
-        {/* Ilustración "Crecimiento DIR" de FrYDA Foundations (33067:17362) en lugar del ícono. */}
-        <img className="confirmacion__aviso-img" src={directoraCrecimiento} alt="" />
+        {/* Ilustración de acompañamiento: la Directora guía a la consultora (feedback del 14 dic). */}
+        <img className="confirmacion__aviso-img" src={directoraAcompana} alt="" />
         Ahora tu Directora {directoraMadre} podrá acompañar tu sueño.
       </div>
     </HojaInferior>

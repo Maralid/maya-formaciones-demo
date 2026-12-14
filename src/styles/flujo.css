@@ -821,7 +821,40 @@
 /* Pantalla del sueño: la escalera ocupa el lugar del comparativo */
 .avance--sueno {
   margin-top: 8px;
-  padding-top: 16px;
+  padding-top: 0;
+  border-top: 0;
+}
+.avance--sueno .escalera {
+  margin-bottom: 56px;
+}
+.escalera__nota {
+  position: absolute;
+  top: 100%;
+  margin-top: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+}
+.escalera__nota small {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: #a83c18;
+}
+.escalera__nota b {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #1c1f28;
+}
+/* Directora queda al borde derecho: el texto se alinea a la derecha para no salirse */
+.escalera__nota--meta {
+  right: 0;
+  align-items: flex-end;
+}
+.escalera__nota--meta small {
+  color: #575b66;
 }
 /* Aviso corto sobre los botones del pie */
 .flujo__aviso-pie {
