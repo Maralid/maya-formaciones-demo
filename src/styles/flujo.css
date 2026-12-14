@@ -817,3 +817,22 @@
   line-height: 20px;
   color: #575b66;
 }
+
+/* Pantalla del sueño: la escalera ocupa el lugar del comparativo */
+.avance--sueno {
+  margin-top: 8px;
+  padding-top: 16px;
+}
+/* Aviso corto sobre los botones del pie */
+.flujo__aviso-pie {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #575b66;
+}
+.flujo__aviso-pie fry-icon {
+  color: #a83c18;
+}

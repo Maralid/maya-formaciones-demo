@@ -2,9 +2,8 @@ import { useState } from 'react'
 import { HojaInferior } from '../../components/HojaInferior'
 import { NotaLegal } from '../../components/NotaLegal'
 import { CONFIG } from '../../config/demo.config'
-import { conMontos, dinero } from '../../domain/format'
+import { dinero } from '../../domain/format'
 import { useDemo } from '../../state/store'
-import { EscaleraCarrera } from '../carrera/EscaleraCarrera'
 import foto from '../../assets/figma/modal-1/photo-directora.jpg'
 import bolsa from '../../assets/figma/modal-1/moneybag.png'
 import avion from '../../assets/figma/modal-1/airplane.png'
@@ -55,11 +54,11 @@ export function Beneficios({ onMasAdelante, onQuiero }: Props) {
       pie={
         <>
           <div className="flujo__pregunta-fija">
-            <h3>¿Te gustaría ser Directora?</h3>
+            <h3>¿Te interesa ser Directora?</h3>
             <p className="flujo__apoyo">Decirlo no te compromete a nada. Puedes ir a tu ritmo.</p>
           </div>
           <fry-button hierarchy="secondary" full-width text="Más adelante" onfryClick={onMasAdelante} />
-          <fry-button hierarchy="primary" full-width text="Sí, quiero" onfryClick={onQuiero} />
+          <fry-button hierarchy="primary" full-width text="Me interesa" onfryClick={onQuiero} />
         </>
       }
     >
@@ -119,13 +118,6 @@ export function Beneficios({ onMasAdelante, onQuiero }: Props) {
         ))}
       </div>
 
-      {perfil.avance && (
-        <div className="avance">
-          <b>Tu avance hacia Directora</b>
-          <EscaleraCarrera />
-          <p>{conMontos(perfil.avance.texto)}</p>
-        </div>
-      )}
 
       <div className="flujo__pregunta">
         <NotaLegal tipo="ganancia" className="flujo__legal" />

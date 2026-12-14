@@ -1,7 +1,6 @@
 import { HojaInferior } from '../../components/HojaInferior'
-import { NotaLegal } from '../../components/NotaLegal'
-import { CONFIG } from '../../config/demo.config'
-import { dinero } from '../../domain/format'
+import { conMontos } from '../../domain/format'
+import { EscaleraCarrera } from '../carrera/EscaleraCarrera'
 import { useDemo } from '../../state/store'
 import trofeo from '../../assets/figma/mi-carrera-sin/award.png'
 
@@ -28,6 +27,9 @@ export function Confirmacion({ onSalir, onSimular }: Props) {
       onCerrar={onSalir}
       pie={
         <>
+          <p className="flujo__aviso-pie">
+            <fry-icon name="check-circle-outline" /> Proyectar no te compromete a nada
+          </p>
           <fry-button hierarchy="secondary" full-width text="Más adelante" onfryClick={onSalir} />
           <fry-button hierarchy="primary" full-width text="Proyectar mi plan" onfryClick={onSimular} />
         </>
@@ -45,20 +47,15 @@ export function Confirmacion({ onSalir, onSimular }: Props) {
         <h2 className="flujo__titulo">
           {sesion?.nombre ? `${sesion.nombre}, tu` : '¡Tu'} sueño ya tiene un camino{sesion?.nombre ? '' : '!'}
         </h2>
-        <div className="comparativo" role="group" aria-label="Tu ganancia por campaña">
-          <div className="comparativo__col">
-            <span className="comparativo__rotulo">Hoy ganas</span>
-            <b className="comparativo__monto">{dinero(perfil.gananciaActual ?? 0)}</b>
-          </div>
-          <fry-icon name="arrow-right-outline" class="comparativo__flecha" />
-          <div className="comparativo__col comparativo__col--meta">
-            <span className="comparativo__rotulo">Como Directora, desde</span>
-            <b className="comparativo__monto">{dinero(CONFIG.gananciaDirectora)}*</b>
-          </div>
-        </div>
-        <p className="comparativo__unidad">por campaña</p>
-        <NotaLegal tipo="ganancia" className="confirmacion__legal" />
       </div>
+
+      {perfil.avance && (
+        <div className="avance avance--sueno">
+          <b>Tu avance hacia Directora</b>
+          <EscaleraCarrera />
+          <p>{conMontos(perfil.avance.texto)}</p>
+        </div>
+      )}
 
       <section className="confirmacion__como">
         <h3>¿Y cómo se llega?</h3>
@@ -70,10 +67,6 @@ export function Confirmacion({ onSalir, onSimular }: Props) {
           <li>
             <span className="pasos-lista__icono"><fry-icon name="edit-01-outline" /></span>
             Ajústalo cuando quieras
-          </li>
-          <li>
-            <span className="pasos-lista__icono"><fry-icon name="check-circle-filled" /></span>
-            Proyectar no te compromete a nada
           </li>
         </ul>
       </section>

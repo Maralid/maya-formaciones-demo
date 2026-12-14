@@ -129,10 +129,10 @@ export function MiCampana() {
             <div className="mi-sueno__intencion">
               <div>
                 <span className="mi-sueno__rotulo">Tu intención</span>
-                <b>¿Quieres ser Directora?</b>
+                <b>¿Te interesa ser Directora?</b>
               </div>
               <button className="mi-sueno__quiero" onClick={quieroSerDirectora}>
-                Sí, quiero
+                Me interesa
               </button>
             </div>
           )}

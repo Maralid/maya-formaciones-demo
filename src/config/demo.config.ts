@@ -381,28 +381,28 @@ export const CONFIG = {
   beneficiosDirectora: [
     {
       icono: 'monedero',
-      titulo: 'Tu venta personal',
+      titulo: 'Venta Personal',
       monto: 275,
-      detalle: 'Lo que ya ganas con tus pedidos, en Nivel 1 de Ganamás.',
+      detalle: 'Tu ganancia por una venta personal de N2 de Ganamás.',
     },
     {
       icono: 'bolsa',
-      titulo: 'Tu Grupo Personal',
+      titulo: 'Venta de Grupo Personal',
       monto: 1625,
-      detalle: 'Hoy ganas 4% y 2%. Como Directora, 10% de tu grupo con {activas}+ activas.',
-      /** Para quienes aún no ganan por grupo (CNS y CEM). */
-      detalleSinGrupo: 'El 10% de la venta de tu grupo, con al menos {activas} activas.',
+      detalle: 'Ganas el 10% de la venta de tu grupo, con alrededor de 30 activas.',
+      /** Para quienes aún no ganan por grupo (CNS y CEM): mismo texto. */
+      detalleSinGrupo: 'Ganas el 10% de la venta de tu grupo, con alrededor de 30 activas.',
     },
     {
       icono: 'moneda',
-      titulo: 'Bono de desempeño',
+      titulo: 'Bono por desempeño campañal',
       monto: 400,
-      detalle: 'Al cumplir la meta de venta de tu grupo y sus primeros pedidos.',
+      detalle: 'Por cumplir tu meta de venta de tu grupo y los primeros pedidos.',
     },
     {
       icono: 'avion',
-      titulo: 'Viaje del año: Cumbre Mundial, París 2026',
-      detalle: 'Viajan las Directoras que crecen en el año. El video es de la última Cumbre.',
+      titulo: 'Viajes internacionales',
+      detalle: 'Premio por crecimiento anual. Puedes ganar un viaje o elegir bonos desde S/1,200 a S/27,000.',
     },
   ] as {
     icono: 'monedero' | 'bolsa' | 'moneda' | 'avion'
