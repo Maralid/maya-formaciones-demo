@@ -867,5 +867,6 @@
   color: #575b66;
 }
 .flujo__aviso-pie fry-icon {
+  flex: none;
   color: #a83c18;
 }

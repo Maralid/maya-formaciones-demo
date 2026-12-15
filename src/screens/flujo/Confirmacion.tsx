@@ -1,6 +1,5 @@
 import { HojaInferior } from '../../components/HojaInferior'
 import { NotaLegal } from '../../components/NotaLegal'
-import { conMontos } from '../../domain/format'
 import { EscaleraCarrera } from '../carrera/EscaleraCarrera'
 import { useDemo } from '../../state/store'
 import trofeo from '../../assets/figma/mi-carrera-sin/award.png'
@@ -29,7 +28,8 @@ export function Confirmacion({ onSalir, onSimular }: Props) {
       pie={
         <>
           <p className="flujo__pregunta-fija flujo__aviso-pie">
-            <fry-icon name="check-circle-outline" /> Proyectar no te compromete a nada
+            <fry-icon name="check-circle-outline" />
+            <span>Proyecta tu plan y descubre lo que necesitas hacer campaña a campaña hasta lograr ser Directora.</span>
           </p>
           <fry-button hierarchy="secondary" full-width text="Más adelante" onfryClick={onSalir} />
           <fry-button hierarchy="primary" full-width text="Proyectar mi plan" onfryClick={onSimular} />
@@ -54,24 +54,10 @@ export function Confirmacion({ onSalir, onSimular }: Props) {
         <div className="avance avance--sueno">
           <b>Tu avance hacia Directora</b>
           <EscaleraCarrera conGanancia />
-          <p>{conMontos(perfil.avance.texto)}</p>
           <NotaLegal tipo="ganancia" className="confirmacion__legal" />
         </div>
       )}
 
-      <section className="confirmacion__como">
-        <h3>¿Y cómo se llega?</h3>
-        <ul className="pasos-lista">
-          <li>
-            <span className="pasos-lista__icono"><fry-icon name="calendar-outline" /></span>
-            Ve qué necesitas campaña a campaña
-          </li>
-          <li>
-            <span className="pasos-lista__icono"><fry-icon name="edit-01-outline" /></span>
-            Ajústalo cuando quieras
-          </li>
-        </ul>
-      </section>
     </HojaInferior>
   )
 }
