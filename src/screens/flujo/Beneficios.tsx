@@ -28,7 +28,6 @@ export function Beneficios({ onMasAdelante, onQuiero }: Props) {
   const { perfil, avisar } = useDemo()
   // Las que aún no ganan por grupo (Consultora y CEM) ven la versión en condicional.
   const conGrupo = perfil.nivel === 'cemSenior'
-  const nivel = CONFIG.niveles.find((n) => n.id === perfil.nivel)
   const activas = String(CONFIG.activasDirectora)
   // El video arranca solo al abrir el modal y se desmonta (se detiene) al cerrar o avanzar.
   // Sin conexión queda la foto con el botón de reproducir.
@@ -81,12 +80,11 @@ export function Beneficios({ onMasAdelante, onQuiero }: Props) {
 
       {/* El título queda pegado arriba al desplazar; el video y el detalle se van. */}
       <h2 className="flujo__titulo flujo__titulo--fijo">
-        Así una Directora gana desde <span className="acento">{dinero(CONFIG.gananciaDirectora)} por campaña*</span>
+        Gana como Directora <span className="acento">{dinero(CONFIG.gananciaDirectora)} por campaña*</span>
       </h2>
       <div className="flujo__cabecera flujo__cabecera--sin-titulo">
         <p className="flujo__apoyo">
-          Hoy ganas {dinero(perfil.gananciaActual ?? 0)}{nivel ? ` como ${nivel.nombre}` : ''}. Como Directora, así
-          se compondría tu ganancia:
+          Así se podría componer tu ganancia cuando seas Directora:
         </p>
       </div>
 

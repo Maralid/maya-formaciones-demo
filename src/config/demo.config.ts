@@ -381,28 +381,28 @@ export const CONFIG = {
   beneficiosDirectora: [
     {
       icono: 'monedero',
-      titulo: 'Venta Personal',
+      titulo: 'Ganancia por Venta Personal',
       monto: 275,
-      detalle: 'Tu ganancia por una venta personal de N2 de Ganamás.',
+      detalle: 'En Nivel 2 de Ganamás.',
     },
     {
       icono: 'bolsa',
-      titulo: 'Venta de Grupo Personal',
+      titulo: 'Venta de tu Grupo Personal',
       monto: 1625,
-      detalle: 'Ganas el 10% de la venta de tu grupo, con alrededor de 30 activas.',
+      detalle: 'Gana el 10% contando con alrededor de 30 activas.',
       /** Para quienes aún no ganan por grupo (CNS y CEM): mismo texto. */
-      detalleSinGrupo: 'Ganas el 10% de la venta de tu grupo, con alrededor de 30 activas.',
+      detalleSinGrupo: 'Gana el 10% contando con alrededor de 30 activas.',
     },
     {
       icono: 'moneda',
-      titulo: 'Bono por desempeño campañal',
+      titulo: 'Bono campañal',
       monto: 400,
-      detalle: 'Por cumplir tu meta de venta de tu grupo y los primeros pedidos.',
+      detalle: 'Por desempeño al cumplir la meta de venta de tu grupo y los primeros pedidos.',
     },
     {
       icono: 'avion',
-      titulo: 'Viajes internacionales',
-      detalle: 'Premio por crecimiento anual. Puedes ganar un viaje o elegir bonos desde S/1,200 a S/27,000.',
+      titulo: '¡Viajes internacionales!',
+      detalle: 'Puedes ganar por tu crecimiento anual, eligiendo entre un bono o viaje desde S/1,200 hasta S/27,000.',
     },
   ] as {
     icono: 'monedero' | 'bolsa' | 'moneda' | 'avion'
