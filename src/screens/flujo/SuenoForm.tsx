@@ -51,7 +51,9 @@ export function SuenoForm({ editando, onCerrar, onAtras, onGuardado }: Props) {
     >
       <div className="flujo__cabecera flujo__cabecera--con-x">
         <h2 className="flujo__titulo">
-          ¡Felicitamos tu interés por ser Directora!
+          ¡Felicitamos tu interés
+          <br />
+          por ser Directora!
         </h2>
         <p className="flujo__apoyo">
           Ahora es momento de soñar en grande.
