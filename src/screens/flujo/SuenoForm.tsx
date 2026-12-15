@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { HojaInferior } from '../../components/HojaInferior'
 import { CONFIG } from '../../config/demo.config'
-import { dinero } from '../../domain/format'
 import { useDemo } from '../../state/store'
 import directoraAcompana from '../../assets/figma/sueno/directora-acompana.png'
 
@@ -52,13 +51,12 @@ export function SuenoForm({ editando, onCerrar, onAtras, onGuardado }: Props) {
     >
       <div className="flujo__cabecera flujo__cabecera--con-x">
         <h2 className="flujo__titulo">
-          ¡Es momento de
-          <br />
-          soñar en grande!
+          ¡Felicitamos tu interés por ser Directora!
         </h2>
         <p className="flujo__apoyo">
-          Como Directora podrías ganar desde {dinero(CONFIG.gananciaDirectora)} por campaña. ¿Qué gran sueño quieres
-          cumplir?
+          Ahora es momento de soñar en grande.
+          <br />
+          ¿Qué sueño quisieras cumplir?
         </p>
       </div>
 
@@ -98,7 +96,7 @@ export function SuenoForm({ editando, onCerrar, onAtras, onGuardado }: Props) {
       <div className="confirmacion__aviso">
         {/* Ilustración de acompañamiento: la Directora guía a la consultora (feedback del 14 dic). */}
         <img className="confirmacion__aviso-img" src={directoraAcompana} alt="" />
-        Ahora tu Directora {directoraMadre} podrá acompañar tu sueño.
+        Tu Directora {directoraMadre} podrá conocer y acompañar tu sueño.
       </div>
     </HojaInferior>
   )
