@@ -389,20 +389,20 @@ export const CONFIG = {
       icono: 'bolsa',
       titulo: 'Venta de tu Grupo Personal',
       monto: 1625,
-      detalle: 'Gana el 10% contando con alrededor de 30 activas.',
+      detalle: 'Ganancia estimada con 30 activas',
       /** Para quienes aún no ganan por grupo (CNS y CEM): mismo texto. */
-      detalleSinGrupo: 'Gana el 10% contando con alrededor de 30 activas.',
+      detalleSinGrupo: 'Ganancia estimada con 30 activas',
     },
     {
       icono: 'moneda',
       titulo: 'Bono campañal',
       monto: 400,
-      detalle: 'Por desempeño al cumplir la meta de venta de tu grupo y los primeros pedidos.',
+      detalle: 'Recibe bono por venta grupal y primeros pedidos.',
     },
     {
       icono: 'avion',
       titulo: '¡Viajes internacionales!',
-      detalle: 'Puedes ganar por tu crecimiento anual, eligiendo entre un bono o viaje desde S/1,200 hasta S/27,000.',
+      detalle: 'Gana por tu crecimiento anual viajes o elige un bono equivalente entre S/1,200 y S/27,000.',
     },
   ] as {
     icono: 'monedero' | 'bolsa' | 'moneda' | 'avion'

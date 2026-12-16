@@ -54,7 +54,7 @@ export function Beneficios({ onMasAdelante, onQuiero }: Props) {
         <>
           <div className="flujo__pregunta-fija">
             <h3>¿Te interesa ser Directora?</h3>
-            <p className="flujo__apoyo">Decirlo no te compromete a nada. Puedes ir a tu ritmo.</p>
+            <p className="flujo__apoyo">Decirlo no te compromete a nada.</p>
           </div>
           <fry-button hierarchy="secondary" full-width text="Más adelante" onfryClick={onMasAdelante} />
           <fry-button hierarchy="primary" full-width text="Me interesa" onfryClick={onQuiero} />
@@ -108,8 +108,9 @@ export function Beneficios({ onMasAdelante, onQuiero }: Props) {
               <img src={ICONOS[b.icono].imagen} alt="" />
             </span>
             <span className="ademas-card__texto">
-              <span className="ademas-card__etiqueta">Además</span>
-              <b>{b.titulo}</b>
+              <b>
+                <span className="ademas-card__etiqueta">Además</span> {b.titulo}
+              </b>
               <span className="paso__detalle">{detalleDe(b)}</span>
             </span>
           </div>
