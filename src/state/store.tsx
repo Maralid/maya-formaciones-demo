@@ -62,7 +62,7 @@ interface Persistido {
 }
 
 /** Paso del flujo de Mi carrera (hojas inferiores). 'selector' elige entre el flujo guiado (beneficios → sueño → confirmación) y el directo de 2 pantallas (hoy → plan). */
-export type Flujo = null | { paso: 'selector' | 'beneficios' | 'sueno' | 'confirmacion' | 'hoy' | 'plan'; editando: boolean }
+export type Flujo = null | { paso: 'selector' | 'beneficios' | 'motivo' | 'sueno' | 'confirmacion' | 'hoy' | 'plan'; editando: boolean }
 
 interface Estado extends Persistido {
   flujo: Flujo

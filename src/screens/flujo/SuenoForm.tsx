@@ -98,7 +98,7 @@ export function SuenoForm({ editando, onCerrar, onAtras, onGuardado }: Props) {
       <div className="confirmacion__aviso">
         {/* Ilustración de acompañamiento: la Directora guía a la consultora (feedback del 14 dic). */}
         <img className="confirmacion__aviso-img" src={directoraAcompana} alt="" />
-        Tu Directora {directoraMadre} podrá conocer y acompañar tu sueño.
+        <span>Tu Directora <b>{directoraMadre}</b> podrá conocer y acompañar tu sueño.</span>
       </div>
     </HojaInferior>
   )

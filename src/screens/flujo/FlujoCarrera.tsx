@@ -5,6 +5,7 @@ import { Beneficios } from './Beneficios'
 import { Confirmacion } from './Confirmacion'
 import { FlujoDosHoy } from './FlujoDosHoy'
 import { FlujoDosPlan } from './FlujoDosPlan'
+import { MotivoMasAdelante } from './MotivoMasAdelante'
 import { SelectorFlujo } from './SelectorFlujo'
 import { SuenoForm } from './SuenoForm'
 
@@ -37,13 +38,23 @@ export function FlujoCarrera() {
         />
       )
     case 'beneficios':
-      // "Más adelante" no guarda nada: el banner de Mi Campaña queda como invitación.
-      // "Sí, quiero" registra la intención de ser Directora.
-      return <Beneficios onMasAdelante={irAMiCampana} onQuiero={() => {
+      // "Más adelante" pregunta por qué (informativo) y no guarda nada: el banner de Mi Campaña queda como invitación.
+      // "Me interesa" registra la intención de ser Directora.
+      return <Beneficios onMasAdelante={() => abrirFlujo('motivo')} onQuiero={() => {
             aceptarPlan()
             sonar('avance')
             abrirFlujo('sueno')
           }} />
+    case 'motivo':
+      return (
+        <MotivoMasAdelante
+          onCerrar={irAMiCampana}
+          onListo={() => {
+            avisar('Gracias por contarnos')
+            irAMiCampana()
+          }}
+        />
+      )
     case 'sueno':
       return (
         <SuenoForm

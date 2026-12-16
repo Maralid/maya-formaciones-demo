@@ -269,22 +269,27 @@
 .confirmacion__aviso {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   margin: 16px 24px 0;
-  padding: 12px;
-  border-radius: 8px;
+  padding: 16px;
+  border-radius: 12px;
   background: var(--c-fondo-suave);
   font-size: 14px;
   line-height: 20px;
   color: var(--c-texto-suave);
+}
+.confirmacion__aviso b {
+  font-weight: 600;
+  color: var(--c-texto);
 }
 .confirmacion__aviso fry-icon {
   flex: none;
 }
 .confirmacion__aviso-img {
   flex: none;
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
 }
 
 /* Bloque "Tu avance hacia Directora" del modal de beneficios: sin caja, separado por una línea */

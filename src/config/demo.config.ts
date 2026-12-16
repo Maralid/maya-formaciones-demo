@@ -443,6 +443,16 @@ export const CONFIG = {
     bono: '*Bono referencial, sujeto a las condiciones del programa de formación.',
   },
 
+  /**
+   * "Más adelante" en Beneficios: pregunta por qué. Es solo informativa, no cambia el flujo
+   * (acuerdo de la reunión del 14 dic). TODO validar las opciones con Comercial.
+   */
+  motivosMasAdelante: {
+    titulo: '¿Por qué prefieres dejarlo para más adelante?',
+    apoyo: 'Es opcional. Nos ayuda a mejorar y no cambia nada para ti.',
+    opciones: ['Aún no me siento lista', 'Necesito más información', 'No tengo tiempo ahora', 'Otro motivo'],
+  },
+
   suenos: {
     opciones: ['Comprar mi casa', 'Universidad de mis hijos', 'Viajar en familia', 'Tener mi negocio'],
     otro: 'Otro',

@@ -28,8 +28,7 @@ export function Confirmacion({ onSalir, onSimular }: Props) {
       pie={
         <>
           <p className="flujo__pregunta-fija flujo__aviso-pie">
-            <fry-icon name="check-circle-outline" />
-            <span>Proyecta tu plan y descubre lo que necesitas hacer campaña a campaña hasta lograr ser Directora.</span>
+            Proyecta tu plan y descubre lo que necesitas hacer campaña a campaña hasta lograr ser Directora.
           </p>
           <fry-button hierarchy="secondary" full-width text="Más adelante" onfryClick={onSalir} />
           <fry-button hierarchy="primary" full-width text="Proyectar mi plan" onfryClick={onSimular} />
